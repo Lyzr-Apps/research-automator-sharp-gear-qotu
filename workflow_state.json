@@ -1,0 +1,88 @@
+{
+  "project_name": "ResearchFlow — User Research Automation for Product Managers",
+  "created_at": "2026-02-21",
+  "status": "complete",
+  "agents": {
+    "interview_scheduler": {
+      "agent_id": "69991b8337c95e7008d4db90",
+      "name": "Interview Scheduler Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["gmail:GMAIL_SEND_EMAIL"],
+      "file_output": false,
+      "image_output": false,
+      "voice": false
+    },
+    "session_transcription": {
+      "agent_id": "69991b6e37c95e7008d4db8e",
+      "name": "Session Transcription Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "file_output": false,
+      "image_output": false,
+      "voice": false
+    },
+    "feedback_aggregator": {
+      "agent_id": "69991b6e53c66045a08fa365",
+      "name": "Feedback Aggregator Agent",
+      "type": "sub_agent",
+      "manager_id": "69991b955d02b31774efd756",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "tools": [],
+      "file_output": false,
+      "image_output": false,
+      "voice": false
+    },
+    "insight_generator": {
+      "agent_id": "69991b6f53c66045a08fa367",
+      "name": "Insight Generator Agent",
+      "type": "sub_agent",
+      "manager_id": "69991b955d02b31774efd756",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "file_output": false,
+      "image_output": false,
+      "voice": false
+    },
+    "research_coordinator": {
+      "agent_id": "69991b955d02b31774efd756",
+      "name": "Research Analysis Coordinator",
+      "type": "manager",
+      "managed_agents": [
+        {
+          "id": "69991b6e53c66045a08fa365",
+          "name": "Feedback Aggregator Agent"
+        },
+        {
+          "id": "69991b6f53c66045a08fa367",
+          "name": "Insight Generator Agent"
+        }
+      ],
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "file_output": true,
+      "image_output": false,
+      "voice": false
+    }
+  },
+  "agent_ids": [
+    "69991b8337c95e7008d4db90",
+    "69991b6e37c95e7008d4db8e",
+    "69991b6e53c66045a08fa365",
+    "69991b6f53c66045a08fa367",
+    "69991b955d02b31774efd756"
+  ],
+  "response_schemas": [
+    "response_schemas/interview_scheduler_agent_response.json",
+    "response_schemas/session_transcription_agent_response.json",
+    "response_schemas/feedback_aggregator_agent_response.json",
+    "response_schemas/insight_generator_agent_response.json",
+    "response_schemas/research_analysis_coordinator_response.json"
+  ]
+}

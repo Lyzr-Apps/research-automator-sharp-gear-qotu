@@ -1,0 +1,82 @@
+{
+  "agent_name": "Research Analysis Coordinator",
+  "agent_id": "69991b955d02b31774efd756",
+  "description": "Orchestrates the feedback aggregation and insight generation workflow, routes collected session data to sub-agents and combines their outputs into a unified research report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "themes": [
+      {
+        "theme": "string",
+        "frequency": "number",
+        "sentiment": "string",
+        "description": "string",
+        "supporting_quotes": [
+          "string"
+        ]
+      }
+    ],
+    "sentiment_overview": "string",
+    "recommendations": [
+      {
+        "title": "string",
+        "priority": "string",
+        "description": "string",
+        "supporting_evidence": [
+          "string"
+        ],
+        "category": "string"
+      }
+    ],
+    "what_users_love": [
+      "string"
+    ],
+    "risks_and_gaps": [
+      "string"
+    ],
+    "conclusion": "string"
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "themes": [
+      {
+        "theme": "sample string",
+        "frequency": 0,
+        "sentiment": "sample string",
+        "description": "sample string",
+        "supporting_quotes": [
+          "sample string"
+        ]
+      }
+    ],
+    "sentiment_overview": "sample string",
+    "recommendations": [
+      {
+        "title": "sample string",
+        "priority": "sample string",
+        "description": "sample string",
+        "supporting_evidence": [
+          "sample string"
+        ],
+        "category": "sample string"
+      }
+    ],
+    "what_users_love": [
+      "sample string"
+    ],
+    "risks_and_gaps": [
+      "sample string"
+    ],
+    "conclusion": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

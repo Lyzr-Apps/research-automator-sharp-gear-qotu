@@ -1,0 +1,39 @@
+{
+  "agent_name": "Insight Generator Agent",
+  "agent_id": "69991b6f53c66045a08fa367",
+  "description": "Transforms aggregated themes into actionable product recommendations, prioritized insights, and a structured research summary report with supporting evidence",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "recommendations": [
+      {
+        "title": "string",
+        "priority": "string",
+        "description": "string",
+        "supporting_evidence": ["string"],
+        "category": "string"
+      }
+    ],
+    "what_users_love": ["string"],
+    "risks_and_gaps": ["string"],
+    "conclusion": "string"
+  },
+  "example_response": {
+    "executive_summary": "Research reveals strong interest in improved onboarding and better documentation.",
+    "recommendations": [
+      {
+        "title": "Enhance Onboarding Tooltips",
+        "priority": "high",
+        "description": "Add contextual tooltips during the first-time user experience.",
+        "supporting_evidence": ["3 out of 5 participants mentioned needing more guidance during setup."],
+        "category": "quick_win"
+      }
+    ],
+    "what_users_love": ["Clean interface design", "Fast performance"],
+    "risks_and_gaps": ["Limited sample size", "No mobile user feedback"],
+    "conclusion": "Focus on onboarding improvements for maximum user impact."
+  },
+  "has_module_outputs": false
+}

@@ -1,0 +1,133 @@
+{
+  "name": "ResearchFlow — User Research Automation for Product Managers",
+  "description": "Automates user research workflows including interview scheduling, session transcription, feedback aggregation, insight generation, and coordinated research report creation.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "interview_scheduler",
+      "type": "Agent",
+      "label": "Interview Scheduler Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69991b8337c95e7008d4db90"
+    },
+    {
+      "id": "session_transcription",
+      "type": "Agent",
+      "label": "Session Transcription Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69991b6e37c95e7008d4db8e"
+    },
+    {
+      "id": "research_coordinator",
+      "type": "Agent",
+      "label": "Research Analysis Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "69991b955d02b31774efd756"
+    },
+    {
+      "id": "feedback_aggregator",
+      "type": "Agent",
+      "label": "Feedback Aggregator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69991b6e53c66045a08fa365"
+    },
+    {
+      "id": "insight_generator",
+      "type": "Agent",
+      "label": "Insight Generator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69991b6f53c66045a08fa367"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Research Report",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "interview_scheduler" },
+    { "source": "interview_scheduler", "target": "session_transcription" },
+    { "source": "session_transcription", "target": "research_coordinator" },
+    { "source": "research_coordinator", "target": "feedback_aggregator" },
+    { "source": "research_coordinator", "target": "insight_generator" },
+    { "source": "feedback_aggregator", "target": "output_node" },
+    { "source": "insight_generator", "target": "output_node" }
+  ],
+  "agents": {
+    "interview_scheduler": {
+      "agent_id": "69991b8337c95e7008d4db90",
+      "name": "Interview Scheduler Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": ["gmail:GMAIL_SEND_EMAIL"],
+      "file_output": false,
+      "image_output": false,
+      "voice": false
+    },
+    "session_transcription": {
+      "agent_id": "69991b6e37c95e7008d4db8e",
+      "name": "Session Transcription Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": [],
+      "file_output": false,
+      "image_output": false,
+      "voice": false
+    },
+    "feedback_aggregator": {
+      "agent_id": "69991b6e53c66045a08fa365",
+      "name": "Feedback Aggregator Agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "file_output": false,
+      "image_output": false,
+      "voice": false,
+      "is_sub_agent": true,
+      "manager_id": "69991b955d02b31774efd756"
+    },
+    "insight_generator": {
+      "agent_id": "69991b6f53c66045a08fa367",
+      "name": "Insight Generator Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tools": [],
+      "file_output": false,
+      "image_output": false,
+      "voice": false,
+      "is_sub_agent": true,
+      "manager_id": "69991b955d02b31774efd756"
+    },
+    "research_coordinator": {
+      "agent_id": "69991b955d02b31774efd756",
+      "name": "Research Analysis Coordinator",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "file_output": true,
+      "image_output": false,
+      "voice": false,
+      "is_manager": true,
+      "managed_agents": [
+        "69991b6e53c66045a08fa365",
+        "69991b6f53c66045a08fa367"
+      ]
+    }
+  }
+}

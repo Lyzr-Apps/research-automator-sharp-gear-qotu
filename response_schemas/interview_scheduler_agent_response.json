@@ -1,0 +1,31 @@
+{
+  "agent_name": "Interview Scheduler Agent",
+  "agent_id": "69991b8337c95e7008d4db90",
+  "description": "Composes and sends personalized interview invitation emails to participants via Gmail, including proposed times and research topic context",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "emails_sent": [
+      {
+        "recipient": "string",
+        "subject": "string",
+        "status": "string"
+      }
+    ],
+    "total_sent": "number",
+    "summary": "string"
+  },
+  "example_response": {
+    "emails_sent": [
+      {
+        "recipient": "user@example.com",
+        "subject": "Interview Invitation: User Research",
+        "status": "sent"
+      }
+    ],
+    "total_sent": 1,
+    "summary": "Successfully sent 1 interview invitation email."
+  },
+  "has_module_outputs": false
+}

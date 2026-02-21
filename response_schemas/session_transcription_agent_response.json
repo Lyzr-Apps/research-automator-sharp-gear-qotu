@@ -1,0 +1,47 @@
+{
+  "agent_name": "Session Transcription Agent",
+  "agent_id": "69991b6e37c95e7008d4db8e",
+  "description": "Cleans, structures, and summarizes raw session notes or pasted transcripts into standardized formats with participant metadata",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "participant_name": "string",
+    "session_date": "string",
+    "overall_sentiment": "string",
+    "summary": "string",
+    "key_quotes": [
+      {
+        "quote": "string",
+        "context": "string"
+      }
+    ],
+    "topics_discussed": [
+      {
+        "topic": "string",
+        "summary": "string"
+      }
+    ],
+    "structured_transcript": "string"
+  },
+  "example_response": {
+    "participant_name": "Jane Doe",
+    "session_date": "2026-02-21",
+    "overall_sentiment": "positive",
+    "summary": "Participant discussed onboarding experience and feature requests.",
+    "key_quotes": [
+      {
+        "quote": "The onboarding was intuitive but I wished for more tooltips.",
+        "context": "Discussing initial setup experience"
+      }
+    ],
+    "topics_discussed": [
+      {
+        "topic": "Onboarding",
+        "summary": "User found the onboarding straightforward but suggested improvements."
+      }
+    ],
+    "structured_transcript": "Interviewer: How was your onboarding experience?\nParticipant: It was intuitive but I wished for more tooltips."
+  },
+  "has_module_outputs": false
+}

@@ -1,0 +1,49 @@
+{
+  "agent_name": "Feedback Aggregator Agent",
+  "agent_id": "69991b6e53c66045a08fa365",
+  "description": "Synthesizes all structured session transcripts to identify recurring themes, sentiment patterns, pain points, and user needs across participants",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "themes": [
+      {
+        "theme": "string",
+        "frequency": "number",
+        "sentiment": "string",
+        "description": "string",
+        "supporting_quotes": ["string"]
+      }
+    ],
+    "pain_points": [
+      {
+        "pain_point": "string",
+        "frequency": "number",
+        "severity": "string"
+      }
+    ],
+    "overall_sentiment_summary": "string",
+    "participant_count": "number"
+  },
+  "example_response": {
+    "themes": [
+      {
+        "theme": "Onboarding Experience",
+        "frequency": 3,
+        "sentiment": "mixed",
+        "description": "Users found onboarding functional but lacking guidance.",
+        "supporting_quotes": ["The onboarding was okay but I wished for more tooltips."]
+      }
+    ],
+    "pain_points": [
+      {
+        "pain_point": "Lack of tooltips",
+        "frequency": 2,
+        "severity": "medium"
+      }
+    ],
+    "overall_sentiment_summary": "Generally positive with areas for improvement.",
+    "participant_count": 3
+  },
+  "has_module_outputs": false
+}
